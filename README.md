@@ -2,6 +2,9 @@
 
 A bilingual REST API providing Telugu calendar information for 2027, including daily Tithi (astrology), festivals, Gregorian dates and monthly calendar images. Built with Python, Flask and BeautifulSoup, it is designed for integration with web and mobile applications.
 
+
+# API Url : `https://calendar-2027-rest-api-web-scraped.onrender.com`
+
 ## Features
 
 -   Complete calendar for all 12 months of 2027 (365 days).
