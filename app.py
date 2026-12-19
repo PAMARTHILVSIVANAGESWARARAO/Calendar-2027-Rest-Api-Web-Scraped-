@@ -68,10 +68,7 @@ def parse_festival_rows(values, daily_details, month_number):
 
         for language in ("te", "en"):
             if festival[language]:
-                existing = localized_festivals[language]
-                localized_festivals[language] = (
-                    f"{existing}; {festival[language]}" if existing else festival[language]
-                )
+                localized_festivals[language].append(festival[language])
 
 
 def build_month_record(month_number, soup):
@@ -83,7 +80,7 @@ def build_month_record(month_number, soup):
             "mm": month_number,
             "yy": YEAR,
             "astrology": {"te": "", "en": ""},
-            "festivals": {"te": "", "en": ""},
+            "festivals": {"te": [], "en": []},
         }
         for day in range(1, total_days + 1)
     ]
@@ -131,6 +128,15 @@ DATA = load_calendar_data()
 def status():
     return jsonify(DATA), 200
 
+@app.route("/health" , methods=["GET"])
+def health():
+    return jsonify({"message" : "Api Running successfully"}) , 200 
+    
+@app.route("/get-all" , methods=["GET"])
+def get_all():
+    from calendar_data import data
+    return jsonify(data) , 200
+
 
 @app.route("/months/<int:month_number>", methods=["GET"])
 def get_month_by_number(month_number):
@@ -149,4 +155,4 @@ def get_month_by_name(month_name):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(port=500 , host="0.0.0.0")
