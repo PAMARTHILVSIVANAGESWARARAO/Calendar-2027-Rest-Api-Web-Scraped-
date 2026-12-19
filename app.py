@@ -7,6 +7,8 @@ from bs4 import BeautifulSoup
 from flask import Flask, jsonify
 from flask_cors import CORS
 
+import os
+
 app = Flask(__name__)
 CORS(app)
 
@@ -131,7 +133,7 @@ def status():
 @app.route("/health" , methods=["GET"])
 def health():
     return jsonify({"message" : "Api Running successfully"}) , 200 
-    
+
 @app.route("/get-all" , methods=["GET"])
 def get_all():
     from calendar_data import data
@@ -155,4 +157,5 @@ def get_month_by_name(month_name):
 
 
 if __name__ == "__main__":
-    app.run(port=500 , host="0.0.0.0")
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
